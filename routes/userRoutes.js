@@ -20,7 +20,7 @@ router.route('/reg')
     // 사용자 존재 여부 조회
     try{
         let sql = "select * from user where userid=`${userid}`"
-        let [rows] = await dbConn.query(slq)
+        let [rows] = await dbConn.query(sql)
         if(rows.length > 0) {
             console.error('중복 아이디');
             return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다'});
@@ -40,5 +40,49 @@ router.route('/reg')
         return res.status(400).send('쿼리 실행 오류');
     }
 });
+
+// 라우팅 설정
+router.route('/login')
+.get((req, res) => {
+    res.render('login');
+})
+.post(async(req, res) => {
+    // post data 가져오기
+    const {userid, passwd} = req.body;
+    if(!userid || !passwd) {
+        return res.status(400).send("필수 값이 입력되지 앟았습니다.");
+    }
+    // mysql 연결 불러오기
+    let dbConn = require("../db/DBCONNECT")
+    // 사용자 존재 여부 조회
+    try{
+        let sql = "select * from user where userid=`${userid}` and passwd= password()`%{passwd}`)"
+        let [rows] = await dbConn.query(sql)
+        if(rows.length == 0) {
+            console.error('로그인 실패');
+            return res.render('login_res', {error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.'});
+        }
+        //로그인 성공
+        let name = rows[0].name;
+        //세션에 사용자 정보 지정
+        req.session.userid = userid;
+        req.session .name = name
+        return res.render('login_res', {error: false, name: name});
+    } catch(err){
+        console.error("select 쿼리 실행 오류 발생:", err)
+        return res.status(400).send("쿼리 실행 오류")
+    }
+})
+
+router.route('/info')
+.get((req, res) => {
+    //세션에서 로그인 사용자 정보 가져오기
+    const userid = req.session.userid;
+    const name = req.session.name;
+    if(!userid || !name){
+        return res.status(400).send('로그인에 필요합니다.');
+    }
+    return res.status(200).send('사용자정보: `${userid} / ${name}')
+})
 
 module.exports = router;
