@@ -4,29 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
-    <style>
-        h1 {text-align: center;}
-        p {text-align: center;}
-        table {width: 500px; margin-left: auto; margin-right: auto;}
-        td {background-color: #ccffff;}
-        th {background-color: #2596f8; color: white;}
-        a:link {color: black; text-decoration: none;}
-        a:visited {color: black;}
-        a:hover {color: cyan;}
-        .menu td {background-color: #ffffff; text-align: center;}
-        .right {text-align: right;}
-        .error {color: red;}
-        .success {color: green;}
-    </style>
 </head>
 <body>
     <h1>로그인</h1>
     <% if (error) {%>
-        <p class="error"><%= msg %></p>
-        <p><button onclick="history.go(-1)">이전으로</button></p>
+        <p><%= msg %></p>
+        <button onclick="history.go(-1)">이전으로</button>
     <%} else { %>
-        <p class="success"><%= name %> 님 접속을 환영합니다!</p>
-        <p><button onclick="location.href='/board/list'">글목록</button></p>
+        <p><%= name %> 님 접을 환영합니다!</p>
+        <button onclick="location.href='/users/info'">정보확인</button>
     <% } %>
 </body>
 </html>

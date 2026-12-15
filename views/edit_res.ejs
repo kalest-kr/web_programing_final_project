@@ -3,30 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글수정</title>
-    <style>
-        h1 {text-align: center;}
-        p {text-align: center;}
-        table {width: 500px; margin-left: auto; margin-right: auto;}
-        td {background-color: #ccffff;}
-        th {background-color: #2596f8; color: white;}
-        a:link {color: black; text-decoration: none;}
-        a:visited {color: black;}
-        a:hover {color: cyan;}
-        .menu td {background-color: #ffffff; text-align: center;}
-        .right {text-align: right;}
-        .error {color: red;}
-        .success {color: green;}
-    </style>
+    <title>글 수정</title>
 </head>
 <body>
-    <h1>글수정</h1>
+    <h1>글 수정</h1>
     <% if(error) {%>
-        <p class="error">글 수정 오류입니다</p>
-        <p><button onclick="history.go(-1)">돌아가기</button></p>
-    <% } else { %>
-        <p class="success">글 수정이 완료 되었습니다</p>
-        <p><button onclick="location.href='/board/list'">글목록</button></p>
-    <% } %>
+        <p style="color: red">글 수정 오류입니다</p>
+        <button onclick="history.go(-1)">돌아가기</button>
+        <% } else { %>
+            <p style="color: green">글 수정이 완료 되었습니다</p>
+            <button onclick="location.hred='/board/list'"></button>
+        <% } %>
 </body>
 </html>

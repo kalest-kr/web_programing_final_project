@@ -4,38 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
-    <style>
-        h1 {text-align: center;}
-        p {text-align: center;}
-        table {width: 500px; margin-left: auto; margin-right: auto;}
-        td {background-color: #ccffff;}
-        th {background-color: #2596f8; color: white;}
-        a:link {color: black; text-decoration: none;}
-        a:visited {color: black;}
-        a:hover {color: cyan;}
-        .menu td {background-color: #ffffff; text-align: center;}
-        .right {text-align: right;}
-        .error {color: red;}
-        .success {color: green;}
-    </style>
 </head>
 <body>
     <h1>로그인</h1>
-    <form name="login" action="/user/login" method="post">
+    <form name="login" action="" method="post">
         <table>
             <tr>
                 <td>아이디</td>
-                <td><input type="text" name="userid" placeholder="아이디를 입력" required></td>
+                <td><input type="text" name="userid" placeholder="사용할 아이디를 입력" required></td>
             </tr>
             <tr>
                 <td>암호</td>
-                <td><input type="password" name="passwd" placeholder="비밀번호를 입력" required></td>
+                <td><input type="password" name="passwd" placeholder="사용할 비밀번호를 입력" required></td>
             </tr>
             <tr>
-                <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="로그인"></td>
+                <td colspan="2"><input type="reset", value="초기화"><input type="submit" value="로그인"></td>
             </tr>
         </table>
     </form>
-    <p><a href="/user/reg">[회원가입]</a></p>
 </body>
 </html>

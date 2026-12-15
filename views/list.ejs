@@ -4,39 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
-    <style>
-        h1 {text-align: center;}
-        p {text-align: center;}
-        table {width: 500px; margin-left: auto; margin-right: auto;}
-        td {background-color: #ccffff;}
-        th {background-color: #2596f8; color: white;}
-        a:link {color: black; text-decoration: none;}
-        a:visited {color: black;}
-        a:hover {color: cyan;}
-        .menu td {background-color: #ffffff; text-align: center;}
-        .right {text-align: right;}
-        .error {color: red;}
-        .success {color: green;}
-    </style>
 </head>
 <body>
     <h1>게시판</h1>
-    <p class="right"><%= name %> 님 | <a href="/user/logout">[로그아웃]</a></p>
-    <table class="list">
+    <table>
         <tr>
-            <th>번호</th>
-            <th>작성자</th>
-            <th>제목</th>
-            <th>작성일</th>
-            <th>조회</th>
+        <th>번호</th>
+        <th>작성자</th>
+        <th>제목</th>
+        <th>작성일</th>
+        <th>조회</th>
         </tr>
-        <% for (let i = 0; i < rows.length; i++){
+        <%for (let i = 0; i < rows.length; i++){
             let row = rows[i];
-        %>
+            %>
+        }
         <tr>
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>/<%= page %>"><%= row.title %></a></td>
+            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
@@ -46,15 +32,12 @@
         let prev = Number(page) - 1;
         let next = Number(page) + 1;
     %>
-    <table class="menu">
+    <table>
         <tr>
             <td width="33%">
                 <% if(prev >= 0) { %>
                     <a href="/board/list/<%=prev%>">[이전]</a>
                 <% } %>
-            </td>
-            <td width="33%">
-                <a href="/board/write">[글쓰기]</a>
             </td>
             <td width="33%">
                 <% if(next < totalPage) { %>
