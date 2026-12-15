@@ -44,7 +44,9 @@ router.route('/reg')
 // 라우팅 설정
 router.route('/login')
 .get((req, res) => {
-    res.render('login');
+    if(req.session.userid) {
+        return res.redirect('/board/list');
+    }
 })
 .post(async(req, res) => {
     // post data 가져오기
@@ -74,6 +76,13 @@ router.route('/login')
     }
 })
 
+ router.route('/logout')
+ .get((req, res) => {
+    req.session.userid = null;
+    req.session.name = null;
+    return res.redirect('/user/login');
+ })
+
 router.route('/info')
 .get((req, res) => {
     //세션에서 로그인 사용자 정보 가져오기
@@ -84,5 +93,23 @@ router.route('/info')
     }
     return res.status(200).send('사용자정보: `${userid} / ${name}')
 })
+
+ router.route('/logout')
+ .get((req, res) => {
+     req.session.userid = null;
+     req.session.name = null;
+    return res.redirect('/user/login');
+    })
+
+ router.route('/info')
+ .get((req, res) => {
+    //세션에서 로그인 사용자 정보 가져오기
+    const userid = req.session.userid;
+    const name = req.session.name;
+    if(!userid || !name){
+    return res.redirect('/user/login');
+    }
+    return res.status(200).send(`사용자정보: ${userid} / ${name}`)
+ })
 
 module.exports = router;

@@ -37,9 +37,16 @@ app.use(session({
     resave: false,
     saveUninitialized: true,
     cookie: {
-        maxAge: 1000 * 60 * 24
+        maxAge: 1000 * 60 * 60 * 24
     }
 }))
+
+app.get('/', (req, res) => {
+    if(!req.session.userid) {
+        return res.redirect('/user/login');
+    }
+    return res.redirect('/board/list');
+});
 
 // 라우터 미들웨어 등록
 app.use('/user', require('./routes/userRoutes'));
