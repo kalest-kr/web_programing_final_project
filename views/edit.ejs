@@ -3,15 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>수정</title>
+    <title>글수정</title>
+    <style>
+        h1 {text-align: center;}
+        p {text-align: center;}
+        table {width: 500px; margin-left: auto; margin-right: auto;}
+        td {background-color: #ccffff;}
+        th {background-color: #2596f8; color: white;}
+        a:link {color: black; text-decoration: none;}
+        a:visited {color: black;}
+        a:hover {color: cyan;}
+        .menu td {background-color: #ffffff; text-align: center;}
+        .right {text-align: right;}
+        .error {color: red;}
+        .success {color: green;}
+    </style>
 </head>
 <body>
-    <h1>수정</h1>
-    <form name="write" action="" method="post">
+    <h1>글수정</h1>
+    <form name="edit" action="/board/edit/<%=row.idx%>" method="post">
         <table>
             <tr>
                 <td>작성자</td>
-                <td><input type="text" name="userid" value="<%=row.userid%>" required></td>
+                <td><%= row.userid %></td>
             </tr>
             <tr>
                 <td>제목</td>
@@ -22,8 +36,7 @@
                 <td><textarea name="content" rows="10" cols="30" required><%=row.content%></textarea></td>
             </tr>
             <tr>
-                <td colspan="2"><input type="reset", value="되돌리기" onclick="history.go(-1)">
-                    <input type="submit" value="글 수정"></td>
+                <td colspan="2"><input type="button" value="취소" onclick="history.go(-1)"> <input type="submit" value="글 수정"></td>
             </tr>
         </table>
     </form>
